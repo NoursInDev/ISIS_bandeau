@@ -2,64 +2,65 @@ package exemple;
 
 import bandeau.Bandeau;
 
-import java.awt.Color;
-import java.awt.Font;
+import java.awt.*;
 
 public class ExempleDUtilisation {
+
+    private final Bandeau monBandeau = new Bandeau();
 
     public static void main(String[] args) {
         new ExempleDUtilisation().exemple();
     }
 
     public void exemple() {
-        Bandeau bandeau1 = new Bandeau();
-        Bandeau bandeau2 = new Bandeau();
+        Font originalFont = monBandeau.getFont();
+        Color originalBack = monBandeau.getBackground();
+        Color originalFore = monBandeau.getForeground();
 
-        Font font = bandeau1.getFont();
-        Color back = bandeau1.getBackground();
-        Color fore = bandeau1.getForeground();
+        monBandeau.setMessage("Welcome to the demo");
+        monBandeau.sleep(800);
 
-        bandeau1.setMessage("Hello");
-        bandeau1.sleep(1000);
-        bandeau1.setMessage("On va changer de police");
-        bandeau1.sleep(1000);
-        bandeau1.setMessage("Monospaced 15 Bold");
-        bandeau1.setFont(new Font("Monospaced", Font.BOLD, 15));
-        bandeau1.sleep(1000);
-        bandeau1.setMessage("SansSerif 15");
-        bandeau1.setFont(new Font("SansSerif", Font.PLAIN, 15));
-        bandeau1.sleep(1000);
-        // Bandeau 2
-        bandeau2.setMessage("On va zoomer");
-        bandeau2.sleep(1000);
-        bandeau2.setMessage("Zoom........");
-        for (int i = 5; i < 60; i += 5) {
-            bandeau2.setFont(new Font("Dialog", Font.BOLD, 5 + i));
-            bandeau2.sleep(100);
+        monBandeau.setMessage("Switching to Serif Italic 18");
+        monBandeau.setFont(new Font("Serif", Font.ITALIC, 18));
+        monBandeau.sleep(1200);
+
+        monBandeau.setMessage("Smooth zoom in");
+        for (int size = 12; size <= 60; size += 6) {
+            monBandeau.setFont(new Font("Dialog", Font.BOLD, size));
+            monBandeau.sleep(80);
         }
-        bandeau2.sleep(1000);
-        // Bandeau 1
-        bandeau1.setFont(new Font("Courier new", Font.PLAIN, 15));
-        bandeau1.setMessage("On va tourner");
-        bandeau1.sleep(1000);
-        bandeau1.setMessage("On tourne de 45°...");
-        bandeau1.setRotation(Math.PI / 2.0f);
-        bandeau1.sleep(1000);
-        bandeau1.setRotation(0.0f);
+        monBandeau.sleep(600);
 
-        bandeau1.setMessage("On va changer de couleur de fond");
-        bandeau1.sleep(1000);
-        bandeau1.setBackground(Color.DARK_GRAY);
-        bandeau1.setMessage("On va changer de couleur");
-        bandeau1.sleep(1000);
-        bandeau1.setForeground(Color.YELLOW);
-        bandeau1.sleep(1000);
-        bandeau1.setFont(font);
-        bandeau1.setForeground(fore);
-        bandeau1.setBackground(back);
-        bandeau1.setMessage("Terminé");
-        bandeau1.sleep(3000);
-        bandeau1.close();
-        bandeau2.close();
+        monBandeau.setMessage("Rotate counter-clockwise");
+        for (int i = 0; i <= 100; i++) {
+            monBandeau.setRotation(-2 * Math.PI * i / 100.0);
+            monBandeau.sleep(50);
+        }
+        monBandeau.sleep(400);
+
+        monBandeau.setMessage("Background -> Light Gray");
+        monBandeau.setBackground(Color.LIGHT_GRAY);
+        monBandeau.sleep(700);
+
+        monBandeau.setMessage("Foreground -> Blue");
+        monBandeau.setForeground(new Color(10, 90, 200));
+        monBandeau.sleep(900);
+
+        monBandeau.setMessage("Quick messages...");
+        String[] quick = {"Ready", "Set", "Go!", "Done"};
+        for (String m : quick) {
+            monBandeau.setMessage(m);
+            monBandeau.sleep(350);
+        }
+
+        monBandeau.setMessage("Finalizing...");
+        monBandeau.sleep(700);
+
+        monBandeau.setFont(originalFont);
+        monBandeau.setForeground(originalFore);
+        monBandeau.setBackground(originalBack);
+        monBandeau.setMessage("All operations complete");
+        monBandeau.sleep(1000);
+        monBandeau.close();
     }
 }
